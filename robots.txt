@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace YOUR_VERCEL_DOMAIN with your actual Vercel URL after deployment
+Sitemap: https://YOUR_VERCEL_DOMAIN/sitemap.xml
