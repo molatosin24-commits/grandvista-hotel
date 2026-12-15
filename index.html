@@ -1,17 +1,475 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101c2c" />
-    <meta name="description" content="Discover considered luxury, thoughtful hospitality and memorable stays at GrandVista Hotel, Victoria Island, Lagos." />
-    <title>GrandVista Hotel | A Refined Lagos Escape</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrandVista Hotel | Luxury Accommodation in Victoria Island, Lagos</title>
+  <meta name="description" content="Experience refined hospitality at GrandVista Hotel in Victoria Island, Lagos. Discover comfortable rooms, elegant dining, wellness facilities, and exceptional guest services.">
+  <meta name="keywords" content="hotels in Victoria Island Lagos, luxury hotel in Lagos, hotels in Lagos Nigeria, hotel rooms Victoria Island, business hotel Lagos">
+  <meta property="og:title" content="GrandVista Hotel | Luxury Accommodation in Victoria Island, Lagos">
+  <meta property="og:description" content="Experience refined hospitality at GrandVista Hotel in Victoria Island, Lagos.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_NG">
+  <link rel="canonical" href="https://grandvistahotel.com/">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Hotel",
+    "name": "GrandVista Hotel",
+    "description": "Premium 4-star luxury hotel in Victoria Island, Lagos offering comfortable accommodation, fine dining, and exceptional guest services.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "18 Ocean View Drive",
+      "addressLocality": "Victoria Island",
+      "addressRegion": "Lagos",
+      "addressCountry": "NG"
+    },
+    "starRating": {
+      "@type": "Rating",
+      "ratingValue": "4"
+    },
+    "checkinTime": "14:00",
+    "checkoutTime": "12:00",
+    "currenciesAccepted": "NGN",
+    "priceRange": "₦₦₦"
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="GrandVista Hotel Home">
+        <img src="assets/logos/logo.svg" alt="GrandVista Hotel" width="200" height="48">
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="rooms.html">Rooms & Suites</a>
+          <a href="dining.html">Dining</a>
+          <a href="experiences.html">Experiences</a>
+          <a href="meetings.html">Meetings & Events</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <a href="rooms.html#booking" class="btn btn-gold btn-sm nav-cta">Book Now</a>
+      </nav>
+      <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms & Suites</a>
+      <a href="dining.html">Dining</a>
+      <a href="experiences.html">Experiences</a>
+      <a href="meetings.html">Meetings & Events</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="rooms.html#booking" class="btn btn-gold" style="margin-top:1rem">Book Now</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-tagline">Experience Comfort.<br>Discover Excellence.</h1>
+      <p class="hero-sub">Discover a refined hospitality experience in the heart of Victoria Island, Lagos. Enjoy exceptional comfort, elegant accommodation, exquisite dining, and thoughtful service.</p>
+      <div class="hero-actions">
+        <a href="rooms.html" class="btn btn-gold btn-lg">Explore Our Rooms</a>
+        <a href="rooms.html#booking" class="btn btn-outline-white btn-lg">Book Your Stay</a>
+      </div>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- Booking Search Bar -->
+  <div class="container">
+    <div class="booking-bar">
+      <form class="booking-form" data-booking-form action="#" method="post">
+        <div class="form-group">
+          <label for="checkin">Check-in</label>
+          <input type="date" id="checkin" name="checkin" required>
+        </div>
+        <div class="form-group">
+          <label for="checkout">Check-out</label>
+          <input type="date" id="checkout" name="checkout" required>
+        </div>
+        <div class="form-group">
+          <label for="adults">Adults</label>
+          <select id="adults" name="adults">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="children">Children</label>
+          <select id="children" name="children">
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rooms">Rooms</label>
+          <select id="rooms" name="rooms">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Check Availability</button>
+      </form>
+      <p style="font-size:0.8125rem;color:var(--slate);margin-top:0.75rem;text-align:center;">This is a demonstration enquiry form. Availability will be confirmed by our team.</p>
+    </div>
+  </div>
+
+  <!-- Welcome -->
+  <section class="section">
+    <div class="container">
+      <div class="welcome-grid">
+        <div class="welcome-img">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" alt="Elegant lobby of GrandVista Hotel" loading="lazy" width="600" height="450">
+        </div>
+        <div>
+          <p class="eyebrow text-gold" style="font-size:0.8125rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;">Welcome to GrandVista</p>
+          <h2>Where Exceptional Hospitality Meets Timeless Comfort.</h2>
+          <p class="lead" style="margin:1.25rem 0 1.5rem;">GrandVista Hotel is a premium destination for leisure and business travellers seeking refined comfort in the heart of Victoria Island. From thoughtfully designed rooms to attentive service and excellent dining, every detail is crafted for a memorable stay.</p>
+          <a href="about.html" class="btn btn-outline">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms Preview -->
+  <section class="section bg-ivory">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Accommodation</p>
+        <h2>Rooms & Suites</h2>
+        <p class="lead">Choose from our carefully curated selection of rooms and suites, each designed for comfort and elegance.</p>
+      </div>
+      <div class="grid-4">
+        <!-- Standard -->
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80" alt="Standard Room at GrandVista Hotel" loading="lazy" width="400" height="300">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Standard Room</h3>
+            <p class="card-price">₦85,000 <span>/ night</span></p>
+            <p class="card-desc">Comfortable accommodation for up to 2 adults with essential amenities for a restful stay.</p>
+            <div class="card-amenities">
+              <span class="amenity-tag">Max 2 adults</span>
+              <span class="amenity-tag">Wi-Fi</span>
+              <span class="amenity-tag">TV</span>
+            </div>
+            <div class="card-actions">
+              <a href="rooms.html#standard" class="btn btn-outline btn-sm">View Details</a>
+              <a href="rooms.html#booking" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </article>
+        <!-- Deluxe -->
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&q=80" alt="Deluxe Room at GrandVista Hotel" loading="lazy" width="400" height="300">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Deluxe Room</h3>
+            <p class="card-price">₦120,000 <span>/ night</span></p>
+            <p class="card-desc">Spacious and elegant room offering enhanced comfort for up to 2 adults.</p>
+            <div class="card-amenities">
+              <span class="amenity-tag">Max 2 adults</span>
+              <span class="amenity-tag">Wi-Fi</span>
+              <span class="amenity-tag">Mini bar</span>
+            </div>
+            <div class="card-actions">
+              <a href="rooms.html#deluxe" class="btn btn-outline btn-sm">View Details</a>
+              <a href="rooms.html#booking" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </article>
+        <!-- Executive -->
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Executive Suite at GrandVista Hotel" loading="lazy" width="400" height="300">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Executive Suite</h3>
+            <p class="card-price">₦190,000 <span>/ night</span></p>
+            <p class="card-desc">Refined suite ideal for longer stays or guests seeking extra space. Sleeps 2 adults and 1 child.</p>
+            <div class="card-amenities">
+              <span class="amenity-tag">2 adults + 1 child</span>
+              <span class="amenity-tag">Living area</span>
+            </div>
+            <div class="card-actions">
+              <a href="rooms.html#executive" class="btn btn-outline btn-sm">View Details</a>
+              <a href="rooms.html#booking" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </article>
+        <!-- Presidential -->
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" alt="Presidential Suite at GrandVista Hotel" loading="lazy" width="400" height="300">
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Presidential Suite</h3>
+            <p class="card-price">₦350,000 <span>/ night</span></p>
+            <p class="card-desc">Our most exclusive suite, offering the highest level of space and comfort for up to 2 adults and 2 children.</p>
+            <div class="card-amenities">
+              <span class="amenity-tag">2 adults + 2 children</span>
+              <span class="amenity-tag">Premium</span>
+            </div>
+            <div class="card-actions">
+              <a href="rooms.html#presidential" class="btn btn-outline btn-sm">View Details</a>
+              <a href="rooms.html#booking" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Discover</p>
+        <h2>Hotel Experiences</h2>
+        <p class="lead">Relax, recharge, and stay productive with our range of facilities designed for every guest.</p>
+      </div>
+      <div class="experiences-grid">
+        <a href="experiences.html" class="exp-card">
+          <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=600&q=80" alt="Swimming pool at GrandVista Hotel" loading="lazy">
+          <div class="exp-overlay">
+            <h3>Swimming Pool</h3>
+            <p>Outdoor pool · 7:00 AM – 8:00 PM</p>
+          </div>
+        </a>
+        <a href="experiences.html" class="exp-card">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Spa and wellness at GrandVista Hotel" loading="lazy">
+          <div class="exp-overlay">
+            <h3>Spa & Wellness</h3>
+            <p>Second floor · Advance booking</p>
+          </div>
+        </a>
+        <a href="experiences.html" class="exp-card">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80" alt="Fitness centre at GrandVista Hotel" loading="lazy">
+          <div class="exp-overlay">
+            <h3>Fitness Centre</h3>
+            <p>First floor · 5:00 AM – 10:00 PM</p>
+          </div>
+        </a>
+        <a href="experiences.html" class="exp-card">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Business centre at GrandVista Hotel" loading="lazy">
+          <div class="exp-overlay">
+            <h3>Business Centre</h3>
+            <p>Ground floor · 8:00 AM – 8:00 PM</p>
+          </div>
+        </a>
+        <a href="meetings.html" class="exp-card">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd458fd52?auto=format&fit=crop&w=600&q=80" alt="Conference facilities at GrandVista Hotel" loading="lazy">
+          <div class="exp-overlay">
+            <h3>Conference Facilities</h3>
+            <p>Second floor · Advance booking</p>
+          </div>
+        </a>
+        <a href="dining.html" class="exp-card">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Fine dining at The Grand Table" loading="lazy">
+          <div class="exp-overlay">
+            <h3>Fine Dining</h3>
+            <p>The Grand Table · 6:30 AM – 10:00 PM</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dining -->
+  <section class="section bg-ivory">
+    <div class="container">
+      <div class="welcome-grid">
+        <div>
+          <p class="eyebrow text-gold" style="font-size:0.8125rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;">Dining</p>
+          <h2>The Grand Table</h2>
+          <p class="lead" style="margin:1.25rem 0;">Discover a delightful dining experience featuring Nigerian favourites and international cuisine, thoughtfully presented in an inviting atmosphere.</p>
+          <p style="color:var(--slate);margin-bottom:0.5rem;"><strong>Location:</strong> Ground Floor</p>
+          <p style="color:var(--slate);margin-bottom:1.5rem;"><strong>Opening Hours:</strong> 6:30 AM – 10:00 PM</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="dining.html" class="btn btn-primary">Explore Our Menu</a>
+            <a href="dining.html#reserve" class="btn btn-outline">Reserve a Table</a>
+          </div>
+        </div>
+        <div class="welcome-img">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="The Grand Table restaurant interior" loading="lazy" width="600" height="450">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Why GrandVista</p>
+        <h2>Thoughtful Details for Every Stay</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h4>24-Hour Reception</h4>
+          <p>Our team is available around the clock to assist with any request during your stay.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <h4>Comfortable Accommodation</h4>
+          <p>Well-appointed rooms and suites designed for rest and relaxation.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>
+          </div>
+          <h4>Exceptional Dining</h4>
+          <p>Nigerian favourites and international dishes at The Grand Table.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>Wellness & Relaxation</h4>
+          <p>Pool, spa, and fitness facilities to help you unwind and stay active.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h4>Business Facilities</h4>
+          <p>Business centre and meeting rooms for productive stays.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h4>Victoria Island Location</h4>
+          <p>Conveniently located near Ikoyi, Oniru, Lekki Phase 1, and Lagos Island.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="section bg-ivory">
+    <div class="container">
+      <div class="location-grid">
+        <div>
+          <p class="eyebrow text-gold" style="font-size:0.8125rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;">Location</p>
+          <h2>Your Stay in the Heart of Lagos.</h2>
+          <p class="lead" style="margin:1.25rem 0;">18 Ocean View Drive, Victoria Island, Lagos, Nigeria</p>
+          <p style="color:var(--slate);margin-bottom:1rem;">GrandVista Hotel is ideally situated in Victoria Island, with easy access to nearby areas including Ikoyi, Oniru, Lekki Phase 1, and Lagos Island.</p>
+          <p style="color:var(--slate);"><strong>Reception:</strong> Open 24 hours</p>
+          <p style="color:var(--slate);"><strong>Check-in:</strong> 2:00 PM · <strong>Check-out:</strong> 12:00 PM</p>
+        </div>
+        <div class="map-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p>Map: 18 Ocean View Drive<br>Victoria Island, Lagos</p>
+          <p style="font-size:0.8125rem;">Interactive map can be embedded here</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta-banner">
+    <h2>Your GrandVista Experience Awaits.</h2>
+    <p>Make your next stay in Lagos an experience worth remembering.</p>
+    <a href="rooms.html#booking" class="btn btn-gold btn-lg">Book Your Stay</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logos/logo-white.svg" alt="GrandVista Hotel" width="180" height="44">
+          <p>A premium hospitality destination in Victoria Island, Lagos. Experience comfort and discover excellence.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="rooms.html">Rooms & Suites</a>
+            <a href="dining.html">Dining</a>
+            <a href="experiences.html">Facilities</a>
+            <a href="meetings.html">Meetings & Events</a>
+            <a href="about.html">About Us</a>
+          </div>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <div class="footer-contact">
+            <p>18 Ocean View Drive<br>Victoria Island, Lagos, Nigeria</p>
+            <p>Reception: 24 hours</p>
+            <p><!-- Phone and email placeholders for configuration --></p>
+          </div>
+        </div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="font-size:0.9375rem;margin-bottom:0.5rem;">Stay updated with offers and news.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Thank you for subscribing.');">
+            <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+            <button type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 GrandVista Hotel. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Assistant -->
+  <button class="ai-launcher" aria-label="Chat with virtual concierge">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+  <div class="ai-panel" id="ai-panel">
+    <div class="ai-panel-header">
+      <h4>Virtual Concierge</h4>
+      <button class="ai-panel-close" aria-label="Close chat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="ai-panel-body">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <p><strong>Need assistance?</strong><br>Chat with our virtual concierge.</p>
+      <p style="font-size:0.8125rem;">AI assistant integration placeholder. Insert your embed script or iframe here when ready.</p>
+      <!-- CONFIG: Replace the content of .ai-panel-body with your AI agent embed code -->
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
 </html>
