@@ -7,4 +7,6 @@
   <url><loc>https://YOUR_VERCEL_DOMAIN/meetings</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://YOUR_VERCEL_DOMAIN/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://YOUR_VERCEL_DOMAIN/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://YOUR_VERCEL_DOMAIN/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://YOUR_VERCEL_DOMAIN/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

@@ -1,102 +1,97 @@
 # GrandVista Hotel Website
 
-Premium multi-page website for **GrandVista Hotel** — a fictional 4-star luxury hotel demonstration in Victoria Island, Lagos, Nigeria.
+Premium multi-page static website for **GrandVista Hotel** (fictional 4-star luxury hotel demonstration) in Victoria Island, Lagos, Nigeria.
 
 **Tagline:** Experience Comfort. Discover Excellence.
 
-## Quick Start (Local)
+## Critical Fix Applied (Vercel Unstyled Issue)
+
+**Root cause of unstyled appearance after Vercel deployment:**
+
+The project used *relative* asset paths (`css/styles.css`, `js/main.js`, `assets/logos/...`) together with `"cleanUrls": true` in `vercel.json`.
+
+When Vercel serves pages as clean URLs (e.g. `/rooms` instead of `/rooms.html`), the browser resolves relative paths against the current path, resulting in requests like `/rooms/css/styles.css` which 404. The page then falls back to unstyled browser defaults.
+
+**Fix applied:**
+- All CSS, JavaScript, logo and favicon references converted to **root-relative** paths (`/css/styles.css`, `/js/main.js`, `/assets/logos/...`).
+- Internal page links also made root-relative for consistency.
+- This ensures assets load correctly regardless of the current page URL.
+
+## Deploy / Redeploy to Existing Vercel Project
+
+1. Download and extract this ZIP.
+2. In your existing Vercel project dashboard:
+   - Go to **Settings → General** and confirm the **Root Directory** is set to the folder that contains `index.html` (or leave blank if the repo root *is* the site root).
+3. Push the corrected files to the connected GitHub repository **or** use the Vercel CLI / dashboard to redeploy the updated files.
+4. Trigger a new deployment (Redeploy).
+5. After deploy, hard-refresh the site (Ctrl/Cmd + Shift + R) to clear any cached 404s for CSS/JS.
+
+No build command is required. Framework Preset should be **Other** (static).
+
+## Local Preview
 
 ```bash
-# Option A – any static server
 npx serve .
 # or
 python3 -m http.server 3000
 ```
 
-Open the URL shown in your browser.
-
-## Deploy to Vercel (Recommended)
-
-1. Push this folder to a GitHub repository (or import the ZIP).
-2. Go to [vercel.com](https://vercel.com) → **Add New Project**.
-3. Import the repository.
-4. Framework Preset: **Other** (or leave blank – it is a static site).
-5. Root Directory: leave as the repository root (or the folder containing `index.html`).
-6. Click **Deploy**.
-
-Vercel will serve the static files automatically. No build command is required.
-
-After deployment, replace `YOUR_VERCEL_DOMAIN` in:
-- `robots.txt`
-- `sitemap.xml`
-- any canonical / Open Graph URLs you customise
-
-with your actual Vercel URL (e.g. `grandvista-hotel.vercel.app` or your custom domain).
+Open the URL shown. Root-relative paths work when the server serves from the project root.
 
 ## Project Structure
 
 ```
-├── index.html              # Homepage
-├── rooms.html              # Rooms & Suites + booking enquiry
-├── dining.html             # The Grand Table menu + reservation
-├── experiences.html        # Facilities
-├── meetings.html           # Meetings & Events enquiry
-├── about.html              # About Us
-├── contact.html            # Contact form
-├── privacy.html            # Privacy Policy
-├── terms.html              # Terms & Conditions
-├── css/styles.css          # Full design system
-├── js/main.js              # Interactions, forms, AI panel
-├── assets/logos/           # SVG logos (primary, white, icon)
+├── index.html
+├── rooms.html
+├── dining.html
+├── experiences.html
+├── meetings.html
+├── about.html
+├── contact.html
+├── privacy.html
+├── terms.html
+├── css/styles.css
+├── js/main.js
+├── assets/logos/          (logo.svg, logo-white.svg, logo-icon.svg)
 ├── robots.txt
 ├── sitemap.xml
-├── vercel.json             # Headers & clean URLs for Vercel
+├── vercel.json
 └── README.md
 ```
 
-## Brand
+## Brand Tokens
 
-| Token              | Value     |
-|--------------------|-----------|
-| Midnight Navy      | `#101C2C` |
-| Champagne Gold     | `#C6A66B` |
-| Warm Ivory         | `#F8F6F0` |
-| Typography         | Playfair Display + Inter |
+- Midnight Navy: `#101C2C`
+- Champagne Gold: `#C6A66B`
+- Warm Ivory: `#F8F6F0`
+- Headings: Playfair Display
+- Body: Inter
 
-## Room Rates (Demonstration)
+## Forms
 
-| Room                | Rate (₦)  | Occupancy              |
-|---------------------|-----------|------------------------|
-| Standard Room       | 85,000    | 2 adults               |
-| Deluxe Room         | 120,000   | 2 adults               |
-| Executive Suite     | 190,000   | 2 adults + 1 child     |
-| Presidential Suite  | 350,000   | 2 adults + 2 children  |
+All forms are enquiry-only. They validate input and calculate estimated totals where applicable, but never claim a reservation is confirmed or process payments.
 
-Additional: Extra adult ₦20,000 · Child under 12 ₦10,000 · Baby cot free (subject to availability) · Additional bed ₦15,000.
+## AI Concierge
 
-## Forms & Enquiries
+Floating button (bottom-right). Panel body is a placeholder ready for your real AI agent embed code.
 
-All forms are **enquiry-only**. They:
-- Validate required fields and dates
-- Calculate estimated totals for room enquiries
-- Clearly state that no reservation is confirmed and no payment is taken
-- Show honest success feedback (no fake confirmation numbers)
+## Notes
 
-To connect a real backend later, replace the client-side submit handlers in `js/main.js` or point forms to a service such as Formspree / your own API.
+- Phone / email / social links are intentionally left blank for you to fill with verified details.
+- Images currently use Unsplash demonstration photography.
+- Replace `YOUR_VERCEL_DOMAIN` (if present) in robots.txt / sitemap.xml with your real production domain after confirming the deployment URL.
 
-## AI Concierge Placeholder
 
-Floating button (bottom-right) opens a panel.  
-**To integrate your real AI agent:** open any page, locate the `.ai-panel-body` element, and replace its contents with your embed script or iframe. The launcher and panel chrome can stay unchanged.
+## Important before accepting real customers
 
-## Contact Details
+This is a static demonstration website. The booking, contact, dining enquiry, event enquiry,
+newsletter and AI concierge interfaces are not connected to a hotel booking engine, email
+service, CRM, mailing list or AI service. The front-end can display local validation and
+estimated booking summaries, but it does not deliver enquiries or create reservations.
+The browser messages have been adjusted to make this limitation clear.
 
-Phone, email and social links are intentionally left as configuration points. Add verified details in the footer and contact page when available. Do not invent them.
+Before using the site for real business, connect and test the relevant backend services,
+then replace the placeholder concierge panel with your approved AI integration.
 
-## Images
-
-Hero and section photography currently use high-quality Unsplash sources for demonstration. Replace with your own hotel photography for production brand control. Alt text is present on all images.
-
-## Licence / Notes
-
-This is a demonstration website for a fictional hotel. All rates, facilities and content are for illustrative purposes only.
+The sitemap and robots.txt still contain `YOUR_VERCEL_DOMAIN`. Replace it with the actual
+production hostname after deployment. The sitemap includes all nine HTML pages.

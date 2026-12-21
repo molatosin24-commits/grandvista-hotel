@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         Room: ${roomType.charAt(0).toUpperCase() + roomType.slice(1)} × ${rooms}<br>
         ${nights} night(s) · ${adults} adult(s)${children ? ', ' + children + ' child(ren)' : ''}<br>
         Estimated total: ₦${total.toLocaleString()}<br><br>
-        <em>This is an enquiry only. Our team will confirm availability and contact you shortly. No reservation has been made.</em>
+        <em>This is a demonstration only. Your enquiry has NOT been sent to the hotel, and no reservation has been made. Connect a booking service before accepting real bookings.</em>
       `;
 
       showAlert(form, summary, 'success');
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showAlert(contactForm, 'Please fill in all required fields.', 'error');
         return;
       }
-      showAlert(contactForm, 'Thank you. Your message has been received. Our team will respond shortly.', 'success');
+      showAlert(contactForm, 'This demo form is not connected to email or a backend. Your message has NOT been sent.', 'success');
       contactForm.reset();
     });
   }
@@ -140,13 +140,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (eventForm) {
     eventForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      showAlert(eventForm, 'Thank you for your event enquiry. Our meetings team will contact you to discuss details.', 'success');
+      showAlert(eventForm, 'This demo form is not connected to email or a backend. Your event enquiry has NOT been sent.', 'success');
       eventForm.reset();
     });
   }
 
   // Set min dates for booking
-  const today = new Date().toISOString().split('T')[0];
+  const formatLocalDate = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+  const today = formatLocalDate(new Date());
   document.querySelectorAll('input[type="date"]').forEach(input => {
     if (input.name === 'checkin' || input.name === 'event-date') {
       input.min = today;
@@ -164,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cout && cin.value) {
         const next = new Date(cin.value);
         next.setDate(next.getDate() + 1);
-        cout.min = next.toISOString().split('T')[0];
+        cout.min = formatLocalDate(next);
         if (cout.value && cout.value <= cin.value) cout.value = '';
       }
     });
